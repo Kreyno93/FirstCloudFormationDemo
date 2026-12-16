@@ -27,3 +27,11 @@ Resources:
       Tags:
         - Key: Name
           Value: CF-Public-RouteTable
+
+  mySubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: publicSubnet1
+      RouteTableId:
+        Ref: myRouteTable
