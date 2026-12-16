@@ -3,18 +3,18 @@ Resources:
     Type: AWS::EC2::VPC
     Properties:
       CidrBlock: 192.168.0.0/20
-      EnableDnsSupport: 'true'
-      EnableDnsHostnames: 'true'
+      EnableDnsSupport: "true"
+      EnableDnsHostnames: "true"
       Tags:
-       - Key: Name
-         Value: CF-VPC
+        - Key: Name
+          Value: CF-VPC
 
-    publicSubnet1:
+  publicSubnet1:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref webserverVPC
       CidrBlock: 192.168.0.0/24
       AvailabilityZone: "us-west-2a"
       Tags:
-      - Key: Name
-        Value: CF-Pub1-Subnet
+        - Key: Name
+          Value: CF-Pub1-Subnet
