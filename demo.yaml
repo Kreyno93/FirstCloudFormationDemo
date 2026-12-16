@@ -35,3 +35,10 @@ Resources:
         Ref: publicSubnet1
       RouteTableId:
         Ref: myRouteTable
+
+  myInternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: Webserver-IGW
