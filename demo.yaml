@@ -1,5 +1,5 @@
 Resources:
-  myVPC:
+  webserverVPC:
     Type: AWS::EC2::VPC
     Properties:
       CidrBlock: 192.168.0.0/20
@@ -8,3 +8,13 @@ Resources:
       Tags:
        - Key: Name
          Value: CF-VPC
+
+    publicSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref webserverVPC
+      CidrBlock: 192.168.0.0/24
+      AvailabilityZone: "us-west-2a"
+      Tags:
+      - Key: Name
+        Value: CF-Pub1-Subnet
