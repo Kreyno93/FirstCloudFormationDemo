@@ -50,3 +50,11 @@ Resources:
         Ref: webserverVPC
       InternetGatewayId:
         Ref: myInternetGateway
+
+  PublicInternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref myRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref myInternetGateway
